@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Tools</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Image Operations Tool</h1>
+  </header>
+
+  <main>
+    <!-- PNG to PDF -->
+    <section>
+      <h2>PNG to PDF</h2>
+      <div class="drop-zone" data-input="pngToPdfInput">Drop PNG here or click</div>
+      <input type="file" id="pngToPdfInput" accept="image/png" hidden>
+      <button onclick="convertPngToPdf()">Convert</button>
+    </section>
+
+    <!-- Resize -->
+    <section>
+      <h2>Resize PNG</h2>
+      <div class="drop-zone" data-input="resizeInput">Drop PNG here or click</div>
+      <input type="file" id="resizeInput" accept="image/png" hidden>
+      <label>Width: <input type="number" id="resizeWidth" placeholder="e.g. 500"></label>
+      <label>Height: <input type="number" id="resizeHeight" placeholder="e.g. 500"></label>
+      <button onclick="resizeImage()">Resize</button>
+      <canvas id="resizeCanvas"></canvas>
+    </section>
+
+    <!-- Reduce -->
+    <section>
+      <h2>Reduce Image Size</h2>
+      <div class="drop-zone" data-input="reduceInput">Drop PNG here or click</div>
+      <input type="file" id="reduceInput" accept="image/png" hidden>
+      <label>Quality (0–1): <input type="number" step="0.1" id="imgQuality" value="0.7"></label>
+      <button onclick="reduceImageSize()">Reduce</button>
+      <canvas id="reduceCanvas"></canvas>
+    </section>
+
+    <!-- PNG ↔ JPG -->
+    <section>
+      <h2>PNG ↔ JPG Conversion</h2>
+      <div class="drop-zone" data-input="pngJpgInput">Drop PNG/JPG here or click</div>
+      <input type="file" id="pngJpgInput" accept="image/png,image/jpeg" hidden>
+      <button onclick="convertToJpg()">PNG → JPG</button>
+      <button onclick="convertToPng()">JPG → PNG</button>
+      <canvas id="pngJpgCanvas"></canvas>
+    </section>
+
+    <!-- Rotate & Flip -->
+    <section>
+      <h2>Rotate & Flip</h2>
+      <div class="drop-zone" data-input="rotateInput">Drop image here or click</div>
+      <input type="file" id="rotateInput" accept="image/*" hidden>
+      <button onclick="rotateImage(90)">Rotate 90°</button>
+      <button onclick="rotateImage(180)">Rotate 180°</button>
+      <button onclick="rotateImage(270)">Rotate 270°</button>
+      <button onclick="flipImage('horizontal')">Flip Horizontal</button>
+      <button onclick="flipImage('vertical')">Flip Vertical</button>
+      <canvas id="rotateCanvas"></canvas>
+    </section>
+
+    <!-- Grayscale -->
+    <section>
+      <h2>Grayscale Filter</h2>
+      <div class="drop-zone" data-input="grayInput">Drop image here or click</div>
+      <input type="file" id="grayInput" accept="image/*" hidden>
+      <button onclick="applyGrayscale()">Apply Grayscale</button>
+      <canvas id="grayCanvas"></canvas>
+    </section>
+
+    <!-- Crop -->
+    <section>
+      <h2>Crop Image</h2>
+      <div class="drop-zone" data-input="cropInput">Drop image here or click</div>
+      <input type="file" id="cropInput" accept="image/*" hidden>
+      <label>X: <input type="number" id="cropX" value="0"></label>
+      <label>Y: <input type="number" id="cropY" value="0"></label>
+      <label>Width: <input type="number" id="cropW" value="200"></label>
+      <label>Height: <input type="number" id="cropH" value="200"></label>
+      <button onclick="cropImage()">Crop</button>
+      <canvas id="cropCanvas"></canvas>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
